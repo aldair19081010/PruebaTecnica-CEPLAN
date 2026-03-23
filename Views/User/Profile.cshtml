@@ -1,0 +1,153 @@
+@model PruebaTecnica.Models.UserProfileViewModel
+
+@{
+    ViewData["Title"] = "Perfil de usuario";
+    Layout = "_DashboardLayout";
+}
+
+<div class="profile-container">
+    <!-- Breadcrumb / Header -->
+    <div class="mb-4">
+        <div class="text-secondary small-text mb-1">Perfil de usuario</div>
+        <h2 class="fw-bold fs-3 m-0" style="color: #2b2b2b;">Perfil de usuario</h2>
+    </div>
+
+    <!-- Main Card -->
+    <div class="card shadow-sm border-0" style="border-radius: 8px;">
+        <div class="card-body p-0">
+            <!-- User Info Header -->
+            <div class="d-flex align-items-center p-4">
+                <div class="avatar-large me-4 d-flex justify-content-center align-items-end" style="width: 80px; height: 80px; border-radius: 50%; background-color: #c9e0fa; overflow: hidden;">
+                    <!-- Placeholder Silhouette -->
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="#3b82f6" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="d-flex align-items-center mb-1">
+                        <h4 class="mb-0 fw-bold me-3" style="color: #333;">@(Model.NombreCompleto ?? Model.Nombres)</h4>
+                        <span class="badge bg-success-light text-success px-2 py-1" style="font-weight: 500; font-size: 0.75rem;">@Model.Estado</span>
+                    </div>
+                    <div class="text-secondary mb-1" style="font-size: 0.95rem;">@Model.Rol</div>
+                    <div class="text-secondary" style="font-size: 0.85rem;">@Model.Entidad</div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <ul class="nav nav-tabs px-4 custom-tabs" id="profileTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active fw-bold" id="basic-info-tab" data-bs-toggle="tab" data-bs-target="#basic-info" type="button" role="tab" aria-controls="basic-info" aria-selected="true">Información básica</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link text-secondary fw-bold" id="resp-tab" data-bs-toggle="tab" data-bs-target="#resp" type="button" role="tab" aria-controls="resp" aria-selected="false">Responsabilidades</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link text-secondary fw-bold" id="hist-tab" data-bs-toggle="tab" data-bs-target="#hist" type="button" role="tab" aria-controls="hist" aria-selected="false">Historial de responsabilidades</button>
+                </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content border-top" id="profileTabsContent">
+                <div class="tab-pane fade show active p-4" id="basic-info" role="tabpanel" aria-labelledby="basic-info-tab">
+                    
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label control-label-fw mb-1">Nombres</label>
+                            <input type="text" class="form-control readonly-field" readonly value="@Model.Nombres">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label control-label-fw mb-1">Primer Apellido</label>
+                            <input type="text" class="form-control readonly-field" readonly value="@Model.PrimerApellido">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label control-label-fw mb-1">Segundo Apellido</label>
+                            <input type="text" class="form-control readonly-field" readonly value="@Model.SegundoApellido">
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label control-label-fw mb-1">Tipo de Documento de Identidad</label>
+                            <input type="text" class="form-control readonly-field" readonly value="@Model.TipoDocumento">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label control-label-fw mb-1">Nº de Documento de Identidad</label>
+                            <input type="text" class="form-control readonly-field" readonly value="@Model.NumeroDocumento">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label control-label-fw mb-1">Fecha de nacimiento</label>
+                            <input type="text" class="form-control readonly-field" readonly value="@Model.FechaNacimiento">
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label control-label-fw mb-1">Nacionalidad</label>
+                            <input type="text" class="form-control readonly-field" readonly value="@Model.Nacionalidad">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label control-label-fw mb-1">Sexo</label>
+                            <input type="text" class="form-control readonly-field" readonly value="@Model.Sexo">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label control-label-fw mb-1">Correo electrónico principal</label>
+                            <div class="position-relative">
+                                <input type="text" class="form-control readonly-field pe-5" readonly value="@Model.CorreoPrincipal">
+                                <a href="#" class="position-absolute align-middle" style="right: 15px; top: 12px; color: #258cfb;">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label control-label-fw mb-1">Correo electrónico secundario <span class="text-secondary fw-normal">(Opcional)</span></label>
+                            <input type="text" class="form-control editable-field" value="@Model.CorreoSecundario">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label control-label-fw mb-1">Teléfono Móvil</label>
+                            <div class="position-relative">
+                                <input type="text" class="form-control readonly-field pe-5" readonly value="@Model.TelefonoMovil">
+                                <a href="#" class="position-absolute align-middle" style="right: 15px; top: 12px; color: #258cfb;">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label control-label-fw mb-1">Teléfono secundario <span class="text-secondary fw-normal">(Opcional)</span></label>
+                            <div class="d-flex">
+                                <select class="form-select editable-field me-2" style="width: 30%;">
+                                    <option>Tipo</option>
+                                </select>
+                                <input type="text" class="form-control editable-field" style="width: 70%;" value="@Model.TelefonoSecundario">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 pb-2">
+                        <div class="col-md-4">
+                            <label class="form-label control-label-fw mb-1">Tipo de Contratación</label>
+                            <input type="text" class="form-control readonly-field" readonly value="@Model.TipoContratacion">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label control-label-fw mb-1">Fecha de contratación</label>
+                            <input type="text" class="form-control readonly-field" readonly value="@Model.FechaContratacion">
+                        </div>
+                        <div class="col-md-4">
+                            <!-- Empty place -->
+                        </div>
+                    </div>
+
+                </div>
+                <!-- Other tabs would be here -->
+                <div class="tab-pane fade p-4" id="resp" role="tabpanel" aria-labelledby="resp-tab">
+                    <p class="text-secondary">Contenido de responsabilidades...</p>
+                </div>
+                <div class="tab-pane fade p-4" id="hist" role="tabpanel" aria-labelledby="hist-tab">
+                    <p class="text-secondary">Contenido de historial de responsabilidades...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

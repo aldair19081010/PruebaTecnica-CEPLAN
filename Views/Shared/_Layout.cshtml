@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PruebaTecnica</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/PruebaTecnica.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="top-header-red">
+        <div class="header-content d-flex justify-content-between w-100 align-items-center">
+            <div class="text-white fw-bold" style="font-size: 1.5rem; letter-spacing: -0.5px;">CEPLAN</div>
+            <a href="#" class="help-icon">?</a>
+        </div>
+    </header>
+    <div class="auth-layout-bg">
+        <main role="main" class="main-content-area">
+            @RenderBody()
+        </main>
+        
+        <footer class="auth-footer position-absolute bottom-0 end-0 p-2 me-4 mb-3 d-flex align-items-center" style="background: rgba(255,255,255,0.7); border-radius: 4px;">
+            <div class="d-flex align-items-center" style="font-size: 0.65rem;">
+                <div class="bg-white p-1 me-2 border d-flex align-items-center justify-content-center" style="border-radius:2px; height: 32px; width: 36px;">
+                    <div style="width:14px; height:18px; border: 1px solid #cc0000; border-top-left-radius: 2px; border-top-right-radius: 2px; display:flex;">
+                        <div style="background:#cc0000; width:4px; height:100%;"></div>
+                        <div style="background:white; width:4px; height:100%;"></div>
+                        <div style="background:#cc0000; width:4px; height:100%;"></div>
+                    </div>
+                </div>
+                <div class="bg-danger text-white px-2 py-1 me-1" style="font-weight:bold; height: 32px; display:flex; align-items:center;">PERÚ</div>
+                <div class="text-white px-2 py-1 me-1" style="background-color: #555; height: 32px; display:flex; align-items:center;">Presidencia del Consejo de Ministros</div>
+                <div class="text-white px-2 py-1" style="background-color: #888; height: 32px; display:flex; align-items:center;">Centro Nacional de Planeamiento Estratégico</div>
+            </div>
+        </footer>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,382 @@
+/* Custom styles for PruebaTecnica */
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.top-header-red {
+    background-color: #a31d24; /* deep red like the image */
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 30px;
+}
+
+.help-icon {
+    color: white;
+    font-size: 24px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.auth-layout-bg {
+    min-height: calc(100vh - 60px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4f5f6;
+    background-image: linear-gradient(to bottom, #f4f5f6 0%, #e2e4e6 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Fake mountain silhouette using a pseudo element for atmosphere */
+.auth-layout-bg::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    /* A very subtle wave/mountain to emulate the image */
+    background: radial-gradient(ellipse at center 120%, rgba(200,200,200,0.4) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 110%, rgba(180,180,180,0.3) 0%, transparent 50%);
+    z-index: 1;
+}
+
+.main-content-area {
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.welcome-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    padding: 50px 40px;
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+}
+
+.rocket-icon-container {
+    margin-bottom: 25px;
+}
+
+.rocket-icon {
+    width: 90px;
+    height: 90px;
+}
+
+.welcome-title {
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.welcome-text {
+    color: #4a4a4a;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.btn-primary-custom {
+    background-color: #0056b3;
+    border-color: #0056b3;
+    padding: 12px;
+    font-weight: 500;
+    border-radius: 6px;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.btn-primary-custom:hover {
+    background-color: #004494;
+    border-color: #004494;
+}
+
+/* LOGIN SCREEN STYLES */
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.login-card {
+    padding: 30px 40px;
+}
+
+.doc-type-toggle {
+    display: flex;
+    width: 100%;
+}
+
+.toggle-btn {
+    flex: 1;
+    border-color: #aeb4ba;
+    color: #555;
+    background-color: white;
+}
+
+.btn-check:checked + .toggle-btn {
+    background-color: #8c96a0;
+    color: white;
+    border-color: #8c96a0;
+}
+
+.left-btn {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.right-btn {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    margin-left: -1px;
+}
+
+.control-label-fw {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #4a4a4a;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 12px;
+    width: 20px;
+    height: 20px;
+    color: #a0a0a0;
+    pointer-events: none;
+}
+
+.input-icon-right {
+    position: absolute;
+    right: 12px;
+    width: 20px;
+    height: 20px;
+    color: #a0a0a0;
+    cursor: pointer;
+}
+
+.custom-input {
+    padding-left: 40px;
+    height: 44px;
+    border-radius: 6px;
+    border-color: #ced4da;
+    color: #555;
+}
+
+.custom-input:focus {
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+    border-color: #86b7fe;
+}
+
+.forgot-link {
+    font-size: 0.8rem;
+    color: #0d6efd;
+    text-decoration: none;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+.btn-login {
+    background-color: #9abce3;
+    border-color: #9abce3;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.btn-login:hover {
+    background-color: #8caed5;
+    border-color: #8caed5;
+}
+
+.small-text {
+    font-size: 0.8rem;
+}
+
+.support-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    padding: 15px 20px;
+    width: 100%;
+    max-width: 480px;
+}
+
+.support-text {
+    font-size: 0.85rem;
+    color: #4a4a4a;
+}
+
+.support-link {
+    color: #0d6efd;
+    text-decoration: none;
+}
+
+.support-link:hover {
+    text-decoration: underline;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+/* DASHBOARD & PROFILE STYLES */
+
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+    width: 100vw;
+    background-color: #f8f9fa; /* main area background */
+    overflow-x: hidden;
+}
+
+.sidebar {
+    width: 60px; /* narrowed sidebar like the image */
+    min-width: 60px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.sidebar-item {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.main-content-layout {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    overflow-x: hidden;
+}
+
+.dashboard-header {
+    height: 60px;
+}
+
+.dashboard-footer {
+    height: 60px;
+}
+
+.bg-success-light {
+    background-color: #e6f6ee !important; 
+}
+
+/* Tabs */
+.custom-tabs {
+    border-bottom: 0;
+}
+
+.custom-tabs .nav-link {
+    border: none;
+    color: #6c757d;
+    padding: 12px 20px;
+}
+
+.custom-tabs .nav-link:hover {
+    border: none;
+    color: #3b82f6;
+}
+
+.custom-tabs .nav-link.active {
+    color: #3b82f6 !important;
+    border: none;
+    border-bottom: 3px solid #3b82f6;
+    background-color: transparent;
+}
+
+/* Form fields for profile */
+.readonly-field {
+    background-color: #f9f9f9 !important;
+    border: 1px solid #f0f0f0 !important;
+    color: #444 !important;
+}
+
+.editable-field {
+    background-color: #ffffff !important;
+    border: 1px solid #ced4da !important;
+    color: #444 !important;
+}
+
+.fh-text {
+    font-size: 0.65rem;
+}
+
+/* SESSION EXPIRATION TOAST */
+.session-toast {
+    position: fixed;
+    bottom: 80px; 
+    right: 30px;
+    background-color: #eaf1fa;
+    border-left: 4px solid #005bb5;
+    padding: 15px 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    z-index: 1050;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 4px;
+    animation: slideInRight 0.5s forwards;
+    transition: opacity 0.5s ease;
+    overflow: hidden;
+}
+
+.toast-msg {
+    color: #2b2b2b;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.toast-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background-color: #005bb5;
+    width: 100%;
+    animation: shrinkToast 6s linear forwards;
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes shrinkToast {
+    from { width: 100%; }
+    to { width: 0%; }
+}
+
+/* VALIDATION STATES */
+.input-validation-error {
+    border-color: #dc3545 !important;
+}
+
+.input-validation-error:focus {
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+}
+
+.field-validation-error {
+    color: #dc3545;
+    font-size: 0.8rem;
+    margin-top: 4px;
+    display: block;
+}

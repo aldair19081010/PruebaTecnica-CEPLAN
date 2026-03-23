@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "¡Bienvenida!";
+}
+
+<div class="welcome-card">
+    <div class="rocket-icon-container">
+        <!-- SVG for rocket and checkmark -->
+        <svg class="rocket-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="50" cy="50" rx="45" ry="35" fill="#fbeeee" transform="rotate(-15 50 50)"/>
+            <path d="M42 62 L60 30 L80 48 Z" fill="#e86b62" />
+            <path d="M30 55 L42 62 L55 20 Z" fill="#dd564d" />
+            <path d="M70 75 A 15 15 0 1 0 70 45 A 15 15 0 1 0 70 75 Z" fill="#e86b62"/>
+            <path d="M70 72 A 12 12 0 1 0 70 48 A 12 12 0 1 0 70 72 Z" fill="#fbeeee"/>
+            <path d="M63 60 L68 65 L76 55" stroke="#e86b62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </div>
+    <h2 class="welcome-title">¡Bienvenida, July!</h2>
+    <p class="welcome-text">Su cuenta en el aplicativo X está activada.</p>
+    <p class="welcome-text">Ya puede iniciar sesión.</p>
+    <a href="@Url.Action("Login", "Account")" class="btn btn-primary-custom text-white">Iniciar sesión</a>
+</div>
